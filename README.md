@@ -73,9 +73,15 @@ The miner reads `AGENTS.md`, `CLAUDE.md` and similar files for written rules (an
 
 `python3 eval/run_eval.py` trains on `data/seed.jsonl` and tests on `data/heldout.jsonl`, whose slop and art words are deliberately absent from the lexicon. Current numbers are in [`eval/RESULTS.md`](./eval/RESULTS.md). With the offline `hash` encoder the classifier never false-flags on that set (precision 1.0) but catches only 3 of 18 unseen slop sentences (recall 0.167). Character n-grams cannot know that *stunning* is slop; a multilingual transformer is the planned fix, and its numbers are still to be measured.
 
-## Web demo
+## In the browser
 
-[`web/index.html`](./web/index.html) is a single-page version of the classifier with a Claude rewrite button, for use as a claude.ai artifact.
+**https://taituo.github.io/majesticfy/** runs the whole loop in the browser, deployed from `web/` by `.github/workflows/pages.yml`:
+
+- **Three judges vote**: the lexicon (the same JSON files as the Python package), a multilingual e5 encoder that labels each sentence by its nearest labelled seed sentences (transformers.js, downloaded once, about 120 MB), and Jev when you add a TypeSafe key. The verdict is the majority of the judges that ran.
+- **Rewrite** with your own Anthropic API key, or with no key: copy the instructions into Claude and paste the reply back. Either way the same checks run and the result is verified, unverified or failed.
+- Keys stay in the browser and go only to Anthropic and TypeSafe. TypeSafe may block calls from a browser (CORS); the page says so, and the CLI always works.
+
+`web/classifier.js` is a port of `rules.py`; `tests/test_parity.py` checks that both give identical hits and scores on every seed, held-out and edge case. Local preview: `python3 scripts/build_site.py && python3 -m http.server -d site`.
 
 ## Develop
 

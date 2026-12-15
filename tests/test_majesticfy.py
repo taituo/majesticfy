@@ -162,7 +162,7 @@ class Mining(unittest.TestCase):
 class RepoStyle(unittest.TestCase):
     def test_no_em_dashes(self):
         for p in ROOT.rglob("*"):
-            if p.suffix in {".md", ".py", ".json"} and ".git" not in p.parts:
+            if p.suffix in {".md", ".py", ".json", ".html", ".js", ".mjs"} and ".git" not in p.parts and "site" not in p.parts:
                 self.assertNotIn("\u2014", p.read_text(encoding="utf-8"), str(p))
 
 

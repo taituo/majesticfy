@@ -5,3 +5,4 @@ learned.json
 data/mined-*.jsonl
 models/
 .venv/
+site/
