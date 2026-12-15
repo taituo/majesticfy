@@ -1,0 +1,211 @@
+{
+  "generated_from": "/home/claude/taituo/rieseberg",
+  "steering": {
+    "rules": [
+      {
+        "source": "AGENTS.md",
+        "rule": "Every skill must have:"
+      },
+      {
+        "source": "AGENTS.md",
+        "rule": "Prompt the positive: state the target behaviour. A prohibition earns its place only as a guardrail with no positive phrasing."
+      },
+      {
+        "source": "AGENTS.md",
+        "rule": "Use leading words and repeat them as tokens: **altitude**, **depth**, **range**, **outside judge**, **instruments, not vocabulary**, **raw material**, **rounds**, **crew**, **blind reviewer**."
+      },
+      {
+        "source": "AGENTS.md",
+        "rule": "Every step ends on a completion criterion the agent can check."
+      },
+      {
+        "source": "AGENTS.md",
+        "rule": "No em-dashes anywhere. Rewrite the sentence with a comma, colon, period or parentheses."
+      }
+    ],
+    "checks": [
+      {
+        "kind": "style",
+        "pattern": "\\u2014",
+        "why": "No em-dashes anywhere. Rewrite the sentence with a comma, colon, period or parentheses.",
+        "source": "AGENTS.md"
+      }
+    ],
+    "leading_words": [
+      "altitude",
+      "range",
+      "outside judge",
+      "depth",
+      "rounds"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "art:result",
+      "lang": "en",
+      "kind": "art",
+      "pattern": "\\bresult\\b",
+      "evidence": {
+        "z": 2.69,
+        "count": 28,
+        "examples": [
+          "- `ambition`: plan a task through altitude, depth and range, then hold the result to an outside judge.",
+          "A partial result reported honestly is worth more than an unverified result that looks like success."
+        ]
+      }
+    },
+    {
+      "id": "slop:make",
+      "lang": "en",
+      "kind": "slop",
+      "pattern": "\\bmake\\b",
+      "evidence": {
+        "z": -2.41,
+        "count": 7,
+        "examples": [
+          "The agent reaches for it on its own when you ask for an artifact that feeds a meeting or decision, when you keep making the same kind of request, or when you say \"keep\", \"own\" or \"make sure\".",
+          "**Will it make my prompt long?** It keeps the rewrite as short as the task allows and adds a shorter variant when the rewrite passes about 200 words."
+        ]
+      }
+    },
+    {
+      "id": "art:data",
+      "lang": "en",
+      "kind": "art",
+      "pattern": "\\bdata\\b",
+      "evidence": {
+        "z": 2.33,
+        "count": 23,
+        "examples": [
+          "Do what the best practitioner in the field would do: start from raw data, use their instruments (a database, a statistical model, tests, a simulation), run code.",
+          "It must be something other than your own judgment: a test, held-out data, a measurement, a primary source or a separate reviewer."
+        ]
+      }
+    },
+    {
+      "id": "art:judge",
+      "lang": "en",
+      "kind": "art",
+      "pattern": "\\bjudge\\b",
+      "evidence": {
+        "z": 2.28,
+        "count": 27,
+        "examples": [
+          "- `ambition/`: meta-skills that change how the agent approaches a task (altitude, depth, range, outside judge)",
+          "- Use leading words and repeat them as tokens: **altitude**, **depth**, **range**, **outside judge**, **instruments, not vocabulary**, **raw material**, **rounds**, **crew**, **blind reviewer**."
+        ]
+      }
+    },
+    {
+      "id": "slop:user",
+      "lang": "en",
+      "kind": "slop",
+      "pattern": "\\buser\\b",
+      "evidence": {
+        "z": -2.23,
+        "count": 6,
+        "examples": [
+          "Use when the user asks for an artifact that feeds a decision or a meeting (a deck, report, review, memo), keeps repeating the same kind of request, or asks you to \"keep\", \"own\" or \"make sure\" something stays working.",
+          "Done when the chain has at least two links and ends at an outcome the user would recognise as the point."
+        ]
+      }
+    },
+    {
+      "id": "art:every",
+      "lang": "en",
+      "kind": "art",
+      "pattern": "\\bevery\\b",
+      "evidence": {
+        "z": 2.21,
+        "count": 17,
+        "examples": [
+          "**The fix.** **[outside-judge](./skills/ambition/outside-judge/SKILL.md)** picks a judge that can say no before the work starts (a check that runs, held-out data, a primary source, a blind reviewer that never sees the agent's reasoning) and reports every claim as verified, unverified or failed.",
+          "It names actions and instruments instead of personas, pairs every hard target with a check and an honest exit, and states only the capabilities the receiving model really has."
+        ]
+      }
+    },
+    {
+      "id": "art:outside",
+      "lang": "en",
+      "kind": "art",
+      "pattern": "\\boutside\\b",
+      "evidence": {
+        "z": 2.15,
+        "count": 24,
+        "examples": [
+          "- `ambition/`: meta-skills that change how the agent approaches a task (altitude, depth, range, outside judge)",
+          "- Use leading words and repeat them as tokens: **altitude**, **depth**, **range**, **outside judge**, **instruments, not vocabulary**, **raw material**, **rounds**, **crew**, **blind reviewer**."
+        ]
+      }
+    },
+    {
+      "id": "art:depth",
+      "lang": "en",
+      "kind": "art",
+      "pattern": "\\bdepth\\b",
+      "evidence": {
+        "z": 2.06,
+        "count": 22,
+        "examples": [
+          "- `ambition/`: meta-skills that change how the agent approaches a task (altitude, depth, range, outside judge)",
+          "- Use leading words and repeat them as tokens: **altitude**, **depth**, **range**, **outside judge**, **instruments, not vocabulary**, **raw material**, **rounds**, **crew**, **blind reviewer**."
+        ]
+      }
+    },
+    {
+      "id": "slop:tee",
+      "lang": "fi",
+      "kind": "slop",
+      "pattern": "\\btee\\b",
+      "evidence": {
+        "z": -2.03,
+        "count": 5,
+        "examples": [
+          "Älä pukeudu asiantuntijaksi, vaan tee mitä alan paras tekijä tekisi: lähde raakadatasta, käytä oikeita välineitä (tietokanta, tilastomalli, testit, simulaatio), aja koodia."
+        ]
+      }
+    },
+    {
+      "id": "art:raw",
+      "lang": "en",
+      "kind": "art",
+      "pattern": "\\braw\\b",
+      "evidence": {
+        "z": 1.97,
+        "count": 20,
+        "examples": [
+          "- Use leading words and repeat them as tokens: **altitude**, **depth**, **range**, **outside judge**, **instruments, not vocabulary**, **raw material**, **rounds**, **crew**, **blind reviewer**.",
+          "Do what the best practitioner in the field would do: start from raw data, use their instruments (a database, a statistical model, tests, a simulation), run code."
+        ]
+      }
+    },
+    {
+      "id": "art:altitude",
+      "lang": "en",
+      "kind": "art",
+      "pattern": "\\baltitude\\b",
+      "evidence": {
+        "leading_word": true
+      }
+    },
+    {
+      "id": "art:range",
+      "lang": "en",
+      "kind": "art",
+      "pattern": "\\brange\\b",
+      "evidence": {
+        "leading_word": true
+      }
+    },
+    {
+      "id": "art:rounds",
+      "lang": "en",
+      "kind": "art",
+      "pattern": "\\brounds\\b",
+      "evidence": {
+        "leading_word": true
+      }
+    }
+  ],
+  "approved": []
+}

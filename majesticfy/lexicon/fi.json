@@ -1,0 +1,99 @@
+{
+  "lang": "fi",
+  "source_note": "Finnish patterns match word stems because Finnish inflects heavily. The Finnish AI-register list is a starting guess, not a measured list: no Finnish counterpart of Kobak et al. is known to this project. Art signals follow the wording of taituo/rieseberg prompts/fi.md.",
+  "measured": [],
+  "categories": [
+    {
+      "id": "intensifier",
+      "weight": 3,
+      "name": "Haalistunut tehosana",
+      "why": "Korostaa, mutta ei kerro mitään. Korvaa luvulla tai nimetyllä standardilla.",
+      "patterns": [
+        "\\b(äärimmäi\\w*|erittäin|todella|tosi|super\\w*|huippu\\w*|maailmanluok\\w*|ehdottomasti|uskomatt\\w*|mahtav\\w*|loistav\\w*|ylivertai\\w*|ultimaatti\\w*)\\b"
+      ]
+    },
+    {
+      "id": "ai_register",
+      "weight": 3,
+      "name": "Tekoälyrekisterin sana",
+      "why": "Sanoja, jotka toistuvat koneen kirjoittamassa tekstissä. Arvaus, ei mitattu lista.",
+      "patterns": [
+        "\\b(syväsukel\\w*|kattav\\w*|saumato\\w*|saumaton|vankk\\w*|hyödyntä\\w*|hyödynnä\\w*|valjast\\w*|ratkaisevan tärkeä\\w*|kriittisen tärkeä\\w*|innovatiivi\\w*|holisti\\w*|synergi\\w*)\\b"
+      ]
+    },
+    {
+      "id": "shout",
+      "weight": 4,
+      "name": "Huutaminen",
+      "why": "Isot kirjaimet ja !!! saavat mallin ylisoveltamaan ohjetta. Kerro todellinen syy, miksi tulos on tärkeä.",
+      "case_sensitive": true,
+      "patterns": [
+        "\\b(?:EHDOTTOMASTI|TÄRKEÄÄ|TÄRKEÄ|AINA|KOSKAAN|ÄLÄ|PITÄÄ|TÄYTYY|PAKKO|VAROITUS|TÄYDELLINEN)\\b",
+        "!{2,}"
+      ]
+    },
+    {
+      "id": "absence",
+      "weight": 3,
+      "name": "Puutesana ilman virheluokkaa",
+      "why": "Määrittelee laadun puuttumisen kautta, joten malli pelaa varman päälle. Nimeä etsittävät virheet.",
+      "patterns": [
+        "\\b(täydelli\\w*|virheetön|virheettöm\\w*|moitteeton|moitteettom\\w*|bugiton|bugittom\\w*|tahraton)\\b"
+      ]
+    },
+    {
+      "id": "atelic",
+      "weight": 2,
+      "name": "Ei maaliviivaa",
+      "why": "Verbillä ei ole päätepistettä. Rajaa se luvulla, määrällä tai ehdolla 'valmis kun'.",
+      "bounded_ok": true,
+      "patterns": [
+        "\\b(paranna\\w*|parantaa|paranta\\w*|kehitä|kehittää|hio|hioa|hiominen|optimoi\\w*|tutki\\w*|analysoi\\w*|käy läpi|siisti\\w*|katso\\w*|tarkastele\\w*|ideoi\\w*)\\b"
+      ]
+    },
+    {
+      "id": "hedge",
+      "weight": 2,
+      "name": "Toive, ei rima",
+      "why": "Pyyntö, jonka malli voi neuvotella alas. Esitä tavoite sovittuna.",
+      "patterns": [
+        "\\b(yritä\\w*|jos mahdollista|mahdollisimman|ehkä|kenties|tavallaan|vähän|jonkin verran|toivottavasti|voisitko|jos pystyt)\\b"
+      ]
+    },
+    {
+      "id": "persona",
+      "weight": 3,
+      "name": "Identiteetti, ei menettely",
+      "why": "Rooli muuttaa ääntä, teko muuttaa työtä. Nimeä tekijän raakadata, menetelmät ja välineet.",
+      "patterns": [
+        "\\bolet (?:\\w+ ){0,3}?(?:asiantuntija|ekspertti|huippu\\w*|ammattilai\\w*|guru|mestari|analyytikko|insinööri|kehittäjä|kirjoittaja|konsultti|tutkija|suunnittelija)\\w*"
+      ]
+    },
+    {
+      "id": "vague_depth",
+      "weight": 2,
+      "name": "Epämääräinen syvyys",
+      "why": "Pyytää syvyyttä kertomatta kuinka syvälle. Nimeä taso, lähteet tai määrä.",
+      "bounded_ok": true,
+      "patterns": [
+        "\\b(syvälli\\w*|perusteelli\\w*|yksityiskohtai\\w*|laadukka\\w*|laadukas|korkealaatui\\w*|oivallu\\w*|paras mahdolli\\w*)\\b"
+      ]
+    }
+  ],
+  "bound": [
+    "\\d",
+    "\\bkunnes\\b",
+    "\\balle\\b",
+    "\\bjokai\\w*",
+    "\\bkaikki\\w*",
+    "\\bvalmis,? kun\\b",
+    "\\bvalmista,? kun\\b",
+    "\\benintään\\b",
+    "\\bvähintään\\b",
+    "⟨"
+  ],
+  "art": [
+    "\\b(raakadat\\w*|raaka-aineisto\\w*|alkuperäi\\w* lähte\\w*|piilotet\\w* tarkistusdat\\w*|ulkoi\\w* (?:tarkist\\w*|mittari\\w*|tuomari\\w*)|valmiin määritelmä\\w*|tämä on ratkaistavissa|vajaa tulos|kierroksi\\w*|mittaa\\w*|mitattu\\w*|sokkotarkist\\w*|kantav\\w*|tislaa\\w*|täsmäyt\\w*|ensimmäi\\w* periaat\\w*|kumo\\w*|valmis,? kun|valmista,? kun)\\b",
+    "\\b\\d+(?:[.,]\\d+)?\\s?(?:ms|s|%|sanaa|sivu\\w*|riviä|kohtaa)\\b"
+  ]
+}

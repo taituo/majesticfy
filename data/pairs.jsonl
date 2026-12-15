@@ -1,0 +1,12 @@
+{"label": "same", "original": "Do a deep dive into churn and find crucial insights.", "rewrite": "Find the three causes that explain most of the churn, ranked by revenue lost."}
+{"label": "same", "original": "Make the API extremely fast.", "rewrite": "The API answers in under 100 ms at p95. Find what stands between us and that."}
+{"label": "same", "original": "Write a comprehensive README for the CLI.", "rewrite": "Write a README for the CLI that lets a new user install it and run their first command in 5 minutes."}
+{"label": "same", "original": "Polish the essay and make it perfect.", "rewrite": "Cut the essay to 600 words without losing a claim, and fix every grammar error."}
+{"label": "same", "original": "Tee syväsukellus asiakaspoistumaan.", "rewrite": "Etsi kolme syytä, jotka selittävät suurimman osan asiakaspoistumasta."}
+{"label": "same", "original": "Tee rajapinnasta äärimmäisen nopea.", "rewrite": "Rajapinta vastaa alle 100 ms:ssa p95-tasolla. Selvitä, mikä on meidän ja sen välissä."}
+{"label": "diff", "original": "Do a deep dive into churn and find crucial insights.", "rewrite": "Write a poem about the ocean at night."}
+{"label": "diff", "original": "Make the API extremely fast.", "rewrite": "Redesign the company logo in three colours."}
+{"label": "diff", "original": "Write a comprehensive README for the CLI.", "rewrite": "Plan a three-day trip to Lisbon."}
+{"label": "diff", "original": "Polish the essay and make it perfect.", "rewrite": "Migrate the database from MySQL to Postgres."}
+{"label": "diff", "original": "Tee syväsukellus asiakaspoistumaan.", "rewrite": "Kirjoita runo merestä yöllä."}
+{"label": "diff", "original": "Tee rajapinnasta äärimmäisen nopea.", "rewrite": "Suunnittele kolmen päivän matka Lissaboniin."}

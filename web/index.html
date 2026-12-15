@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slop to art</title>
+<meta name="claude:search" content="A prompt classifier and rewriter. Paste a prompt for an AI model; the page marks slop words such as bleached intensifiers, AI-register words, shouting, wishes and verbs with no finish line, scores the prompt, then asks Claude to rewrite it in a calm, firm or majestic voice that is demanding and motivating at once. Sky-blue band, white panels, orange marks. Also known as an anti-slop linter or prompt polisher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--mut:light-dark(#4a5d75,#9fb4c9);--sky:#4fb3e8;--skyd:light-dark(#4fb3e8,#123a5c);--or:#ff7a1a;--orbg:light-dark(#ffe3cf,#5a2a0a);--artbg:light-dark(#d4eefb,#13405f);--line:light-dark(#d9e3ee,#22364d);--card:light-dark(#f4f8fc,#10213a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+button,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:600}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--skyd);color:#10223a;padding:36px 0 30px}
+:root[data-theme=dark] .band,.band.dk{color:#e8f1fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .band{color:#e8f1fa}}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.band h1{font-size:clamp(34px,6vw,52px);font-weight:700}
+.band p{margin:12px 0 0;max-width:60ch;font-size:17px}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.meter{background:var(--bg);color:var(--ink);border-radius:14px;padding:16px 18px}
+.meter b{display:block;font:700 clamp(40px,7vw,58px)/1 Outfit,sans-serif}
+.meter span{font-size:14px;color:var(--mut)}
+.meter .v{font-weight:600;color:var(--ink);font-size:15px}
+#slopN{color:var(--or)}
+@media (max-width:760px){.band .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Slop to art</h1>
+      <p>Paste a prompt. The classifier marks every word that weakens it, then Claude rewrites it to be demanding and motivating at once: a high bar, stated as settled, with no shouting.</p>
+    </div>
+    <div class="meters" aria-live="polite">
+      <div class="meter"><span>Slop score</span><b id="slopN">0</b><span class="v" id="slopV">Clean</span></div>
+      <div class="meter"><span>Art signals</span><b id="artN">0</b><span class="v" id="artV">Add a finish line</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:28px 0}
+@media (max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+label.h{display:block;font:600 20px Outfit,sans-serif;margin-bottom:8px}
+textarea{width:100%;min-height:170px;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;line-height:1.5;resize:vertical}
+.note{font-size:13px;color:var(--mut);margin:6px 0 0}
+.marked{margin-top:16px;padding:16px;border-radius:12px;background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+mark{background:var(--orbg);color:inherit;border-bottom:2px solid var(--or);padding:1px 2px;border-radius:3px}
+mark.art{background:var(--artbg);border-bottom-color:var(--sky)}
+.find h2{font-size:20px;margin-bottom:10px}
+.cat{border-top:1px solid var(--line);padding:12px 0}
+.cat h3{font-size:17px;display:flex;justify-content:space-between;gap:10px}
+.cat h3 i{font-style:normal;color:var(--or)}
+.cat p{margin:4px 0 6px;color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--orbg)}
+.chip.m{outline:1px dashed var(--or)}
+.empty{color:var(--mut);font-size:15px;padding:12px 0;border-top:1px solid var(--line)}
+</style>
+<main class="wrap tool">
+  <section>
+    <label class="h" for="inp">Your prompt</label>
+    <textarea id="inp" spellcheck="false">You are a world-class senior data analyst. Do a supreme, meticulous deep dive into our customer churn and make the analysis FLAWLESS. Be comprehensive, try to find the crucial insights, and improve our retention strategy as much as possible!!!</textarea>
+    <p class="note" id="sampleNote">Sample prompt. Replace it with yours.</p>
+    <div class="marked" id="marked" aria-label="Prompt with slop marked"></div>
+    <p class="note">Orange: slop. Blue: art signals. A dashed chip means the word's rise was measured in Kobak et al. (2024); other AI-register words come from common slop lists.</p>
+  </section>
+  <section class="find" aria-live="polite">
+    <h2>What the classifier found</h2>
+    <div id="cats"></div>
+  </section>
+</main>
+
+<style>
+.rw{background:var(--card);padding:32px 0 40px;border-top:4px solid var(--or)}
+.rw h2{font-size:clamp(28px,4vw,38px)}
+.rw .lead{color:var(--mut);margin:8px 0 18px;max-width:70ch}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-width:96px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#go{background:var(--or);border-color:var(--or);color:#10223a}
+#go:disabled{opacity:.6;cursor:wait}
+.vdesc{font-size:14px;color:var(--mut);margin:10px 0 0}
+.out{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:22px}
+@media (max-width:860px){.out{grid-template-columns:minmax(0,1fr)}}
+.res{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:18px;min-height:160px}
+.res pre{white-space:pre-wrap;margin:0;font:16px/1.6 Inter,sans-serif}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.rhead b{font:600 18px Outfit,sans-serif}
+.delta{font-size:14px;color:var(--mut)}
+.chg{list-style:none;margin:0;padding:0}
+.chg li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.chg s{color:var(--or)}
+.chg em{display:block;font-style:normal;color:var(--mut);font-size:13px}
+.err{color:var(--or);font-weight:600}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<section class="rw">
+  <div class="wrap">
+    <h2>Rewrite it as art</h2>
+    <p class="lead">Claude keeps your task and facts, removes the slop, gives every instruction a finish line, states the bar as already settled and names an outside check. Targets it had to propose are marked ⟨like this⟩ so you can change them.</p>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Voice">
+        <button type="button" data-v="calm" aria-pressed="false">Calm</button>
+        <button type="button" data-v="firm" aria-pressed="false">Firm</button>
+        <button type="button" data-v="majestic" aria-pressed="true">Majestic</button>
+        <button type="button" data-v="hard" aria-pressed="false">Hard</button>
+      </div>
+      <button type="button" id="go">Rewrite</button>
+    </div>
+    <p class="vdesc" id="vdesc"></p>
+    <div class="out">
+      <div class="res">
+        <div class="rhead"><b>Rewritten prompt</b>
+          <div class="btnrow"><span class="delta" id="delta"></span><button type="button" id="cp" hidden>Copy</button><button type="button" id="use" hidden>Score it</button></div>
+        </div>
+        <pre id="rout">Press Rewrite to see your prompt rebuilt.</pre>
+      </div>
+      <div class="res">
+        <div class="rhead"><b>What changed and why</b></div>
+        <ul class="chg" id="chg"><li>The changes appear here.</li></ul>
+        <p class="note" id="oc"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BOUND=/\d|\buntil\b|\bunder\b|\bevery\b|\ball (the )?\w+|\bdone when\b|\bfinished when\b|\bno more than\b|\bat most\b|\bat least\b|⟨/i;
+const MEASURED=new Set(['delves','delve','delving','showcasing','underscores','crucial','intricacies','meticulous','meticulously']);
+const RULES=[
+ {id:'int',w:3,name:'Bleached intensifier',why:'Emphasis with almost no information. Replace it with the number or named standard it stands for.',re:/\b(supreme(?:ly)?|ultimate(?:ly)?|extremely|absolutely|incredibly|truly|highly|super|world[- ]class|best[- ]in[- ]class|top[- ]notch|state[- ]of[- ]the[- ]art|cutting[- ]edge|next[- ]level|amazing|awesome|outstanding|exceptional|very|really)\b/gi},
+ {id:'ai',w:3,name:'AI-register word',why:'Words that now keep company with machine-written text. They pull the output toward that register.',re:/\b(delv(?:e|es|ing)|meticulous(?:ly)?|intricate|intricac(?:y|ies)|showcas(?:e|es|ing)|underscor(?:e|es|ing)|crucial|pivotal|tapestry|testament|seamless(?:ly)?|robust|comprehensive(?:ly)?|elevat(?:e|es|ing)|leverag(?:e|es|ing)|harness(?:es|ing)?|realm|landscape|embark|unleash|unlock|foster|holistic|synerg(?:y|ies)|game[- ]changer)\b/gi},
+ {id:'shout',w:4,name:'Shouting',why:'Capitals, MUST and !!! make recent models over-apply an instruction. Anthropic recommends plain phrasing.',re:/\b(?:CRITICAL|IMPORTANT|MUST|NEVER|ALWAYS|DO NOT|DON'T|ABSOLUTELY|REQUIRED|MANDATORY|WARNING|FLAWLESS|PERFECT|YOU)\b|!{2,}/g,cs:true},
+ {id:'abs',w:3,name:'Absence word, no defect class',why:'Defines quality by what is missing, so the model plays safe. Name the defects to hunt.',re:/\b(flawless(?:ly)?|perfect(?:ly)?|error[- ]free|bug[- ]free|spotless|impeccabl[ey]|immaculate(?:ly)?|no mistakes|zero mistakes)\b/gi},
+ {id:'atelic',w:2,name:'No finish line',why:'This verb has no built-in end point. Bound it with a number, a count or a "done when".',re:/\b(improv(?:e|es|ing)|enhanc(?:e|es|ing)|polish|optimi[sz]e|explore|refine|clean up|tidy up|look into|work on|make (?:it )?better|research|analy[sz]e|review|investigate|brainstorm)\b/gi,bound:true},
+ {id:'hedge',w:2,name:'Wish, not a bar',why:'A request the model may negotiate down. State the target as settled.',re:/\b(try to|if possible|as much as possible|ideally|maybe|perhaps|hopefully|kind of|sort of|a bit|somewhat|feel free to|if you can)\b/gi},
+ {id:'persona',w:3,name:'Identity, not procedure',why:'A persona is performed, not checked. Say what that expert would do: sources, methods, tools.',re:/\byou are (?:an?|the) [^.\n]{0,40}?(?:expert|specialist|guru|ninja|rockstar|master|genius|professional|engineer|developer|analyst|writer|consultant|scientist|designer)\b/gi},
+ {id:'vague',w:2,name:'Vague depth',why:'Asks for depth without saying how deep. Name the layer, the sources or the count.',re:/\b(deep[- ]dive|in[- ]depth|deep(?:ly)? analy[sz](?:e|is)|go deep|thorough(?:ly)?|detailed|high[- ]quality|top quality|best possible|insights)\b/gi,bound:true}
+];
+const ART=/\b(load[- ]bearing|falsif\w*|ground truth|primary sources?|first principles|reconcil\w*|distill\w*|held[- ]out|stress[- ]test\w*|done when|finished when|parsimon\w*|blind(?:ly)?|outside (?:judge|check)|raw (?:data|events|logs)|rawest|\d+(?:\.\d+)?\s?(?:ms|s|%|words|pages?|lines|items|kb|mb|rows))\b/gi;
+
+function sentenceAt(t,i){const a=Math.max(t.lastIndexOf('.',i-1),t.lastIndexOf('\n',i-1))+1;let b=t.slice(i).search(/[.\n]/);b=b<0?t.length:i+b;return t.slice(a,b)}
+function classify(t){
+  const hits=[];
+  for(const r of RULES){r.re.lastIndex=0;let m;while((m=r.re.exec(t))){if(r.bound&&BOUND.test(sentenceAt(t,m.index)))continue;hits.push({s:m.index,e:m.index+m[0].length,r,txt:m[0]})}}
+  ART.lastIndex=0;let m;const art=[];while((m=ART.exec(t)))art.push({s:m.index,e:m.index+m[0].length,txt:m[0],art:true});
+  const all=[...hits,...art].sort((a,b)=>a.s-b.s||(b.e-b.s)-(a.e-a.s));
+  const kept=[];let end=-1;for(const h of all){if(h.s>=end){kept.push(h);end=h.e}}
+  const words=(t.match(/\S+/g)||[]).length;
+  const pts=kept.filter(h=>!h.art).reduce((n,h)=>n+h.r.w,0);
+  const artN=kept.filter(h=>h.art).length;
+  const slop=words?Math.min(100,Math.round(pts/Math.max(words,12)*260)):0;
+  return {kept,slop,artN,words};
+}
+function verdict(s){return s>=60?'Slop':s>=30?'Mixed':s>0?'Nearly clean':'Clean'}
+
+function render(){
+  const t=$('inp').value;const c=classify(t);
+  let html='',p=0;for(const h of c.kept){html+=esc(t.slice(p,h.s))+'<mark'+(h.art?' class="art" title="Art signal"':' title="'+esc(h.r.name)+'"')+'>'+esc(t.slice(h.s,h.e))+'</mark>';p=h.e}
+  html+=esc(t.slice(p));$('marked').innerHTML=html||'<span class="note">Nothing to mark yet.</span>';
+  $('slopN').textContent=c.slop;$('slopV').textContent=verdict(c.slop);
+  $('artN').textContent=c.artN;$('artV').textContent=c.artN>=3?'Strong':c.artN?'Some':'Add a finish line';
+  const by={};for(const h of c.kept)if(!h.art)(by[h.r.id]=by[h.r.id]||{r:h.r,l:[]}).l.push(h.txt);
+  const cats=RULES.filter(r=>by[r.id]).map(r=>{const g=by[r.id];return '<div class="cat"><h3>'+esc(r.name)+'<i>'+g.l.length+'</i></h3><p>'+esc(r.why)+'</p><div class="chips">'+g.l.map(w=>'<span class="chip'+(r.id==='ai'&&MEASURED.has(w.toLowerCase())?' m':'')+'">'+esc(w)+'</span>').join('')+'</div></div>'}).join('');
+  $('cats').innerHTML=cats||'<p class="empty">No slop found. If the art score is low, give each instruction a number or a "done when".</p>';
+  try{localStorage.setItem('s2a-draft',t)}catch(e){}
+  return c;
+}
+
+const VOICES={
+ calm:'Calm: plain, quiet and exact. No motivational line; the bar does the work.',
+ firm:'Firm: confident imperatives. Opens by stating the bar as settled.',
+ majestic:'Majestic: opens with a short, sincere charge that gives the work meaning and shows belief in the model, then sets the bar as settled. Demanding in standards, warm in belief.',
+ hard:'Hard: Shakespeare\'s stakes with a drill sergeant\'s cadence. One elevated line of stakes, then orders as short numbered sets with finish lines, then the standard and the honest exit: fall short, report the distance; no excuses, no inflation. Hard through cadence and standards, never capitals, insults or threats.'
+};
+let voice='majestic';
+function setVoice(v){voice=v;for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',b.dataset.v===v);$('vdesc').textContent=VOICES[v]}
+
+function buildPrompt(t,v){return `You rewrite prompts for AI models. Turn the prompt below into one that is demanding and motivating at the same time.
+
+Rules:
+1. Keep the user's task, facts, names, data sources and constraints. Never invent facts about their situation.
+2. Remove bleached intensifiers (supreme, extremely, world-class, best). Replace each with the number or named standard it stood for.
+3. Use none of these words: delve, meticulous, intricate, showcase, underscore, crucial, pivotal, seamless, robust, comprehensive, elevate, leverage, harness, tapestry, testament, realm, landscape, unlock, unleash.
+4. No shouting: no ALL CAPS, no MUST, CRITICAL or NEVER, no exclamation marks. Firmness comes from the bar, not the volume.
+5. Give every instruction a finish line: a bounded object, a count, a number with a unit, or "done when ...".
+6. State targets as settled, not as wishes: "The page loads in 200 ms. Find what stands between us and that." not "try to make it fast". Presuppose targets only, never facts you do not know.
+7. Replace any persona ("you are an expert X") with what that expert actually does: the rawest sources they start from, their methods and instruments.
+8. Name an outside check: something other than the model or the user that would show the result is right.
+9. Where they fit naturally, prefer: ground truth, first principles, load-bearing, distill, falsify, reconcile, held-out, primary source.
+10. Where a target is needed and the user gave none, propose a sensible one and wrap it in ⟨ ⟩ so the user can edit it.
+11. Keep it about as short as the original allows. Short sentences. Plain, dignified words.
+
+Voice: ${VOICES[v]}${v==='majestic'?' The opening charge is one or two sentences, specific to this task, never flattery or generic praise. "Don\'t hold back." is fine; "you are amazing" is not.':''}
+
+Return JSON only, with this shape:
+{"prompt": "the rewritten prompt", "changes": [{"from": "short quote from the original", "to": "what replaced it", "why": "one short reason"}], "outside_check": "the outside check you named, in one sentence"}
+Give at most 8 changes.
+
+<prompt>
+${t}
+</prompt>`}
+
+let sample=null;
+async function rewrite(){
+  const t=$('inp').value.trim();if(!t){$('rout').textContent='Paste a prompt first.';return}
+  if(!sample){$('rout').textContent='Rewriting needs Claude, which is not available in this view. The classifier above still works.';return}
+  const before=classify(t).slop;
+  $('go').disabled=true;$('go').textContent='Rewriting…';$('rout').textContent='Thinking…';$('cp').hidden=true;$('use').hidden=true;$('delta').textContent='';
+  try{
+    const r=await sample.json(buildPrompt(t,voice),{modelTier:'default'});
+    const out=String(r&&r.prompt||'').trim();
+    if(!out)throw {message:'Claude returned no prompt. Try again.'};
+    $('rout').textContent=out;
+    const after=classify(out);
+    $('delta').textContent='Slop '+before+' → '+after.slop+' · art '+after.artN;
+    $('cp').hidden=false;$('use').hidden=false;
+    const ch=Array.isArray(r.changes)?r.changes.slice(0,8):[];
+    $('chg').innerHTML=ch.length?ch.map(c=>'<li><s>'+esc(c.from||'')+'</s> → '+esc(c.to||'')+'<em>'+esc(c.why||'')+'</em></li>').join(''):'<li>No change list returned.</li>';
+    $('oc').textContent=r.outside_check?'Outside check: '+r.outside_check:'';
+  }catch(e){
+    $('rout').innerHTML='<span class="err"></span>';
+    $('rout').firstChild.textContent=e&&e.code==='rate_limited'?'Too many requests just now. Wait a minute and try again.':e&&e.code==='not_granted'?'Claude access was not granted for this page.':(e&&e.message)||'The rewrite failed. Try again.';
+  }finally{$('go').disabled=false;$('go').textContent='Rewrite'}
+}
+
+$('inp').addEventListener('input',()=>{$('sampleNote').hidden=true;render()});
+for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>setVoice(b.dataset.v));
+$('go').addEventListener('click',rewrite);
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('rout').textContent);$('cp').textContent='Copied'}catch(e){$('cp').textContent='Select and copy'}setTimeout(()=>$('cp').textContent='Copy',1800)});
+$('use').addEventListener('click',()=>{$('inp').value=$('rout').textContent;$('sampleNote').hidden=true;render();$('inp').scrollIntoView({behavior:'smooth',block:'center'})});
+
+try{const d=localStorage.getItem('s2a-draft');if(d){$('inp').value=d;$('sampleNote').hidden=true}}catch(e){}
+setVoice('majestic');render();
+if(window.claude&&window.claude.use){window.claude.use('sample').then(s=>{sample=s;if(!s){$('go').hidden=true;$('rout').textContent='Rewriting needs Claude, which is not available in this view. The classifier above still works.'}}).catch(()=>{})}
+else{$('go').hidden=true;$('rout').textContent='Rewriting needs Claude, which is not available in this view. The classifier above still works.'}
+}
+</script>
+</body>
+</html>

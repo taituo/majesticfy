@@ -1,0 +1,36 @@
+{"text": "Make the landing page pop and feel stunning.", "label": "slop", "lang": "en"}
+{"text": "Build a bulletproof, rock-solid backend.", "label": "slop", "lang": "en"}
+{"text": "Go above and beyond on this report.", "label": "slop", "lang": "en"}
+{"text": "Write jaw-dropping copy for the launch.", "label": "slop", "lang": "en"}
+{"text": "Give it your best shot and wow the client.", "label": "slop", "lang": "en"}
+{"text": "Create a next-gen dashboard that blows people away.", "label": "slop", "lang": "en"}
+{"text": "Take this essay to the next level.", "label": "slop", "lang": "en"}
+{"text": "You're a 10x engineer, so crush this refactor.", "label": "slop", "lang": "en"}
+{"text": "Ensure top-tier quality throughout the codebase.", "label": "slop", "lang": "en"}
+{"text": "Make it super clean and polished.", "label": "slop", "lang": "en"}
+{"text": "Run the benchmark on the m5.large instance and report median and p99.", "label": "art", "lang": "en"}
+{"text": "Return a CSV with one row per customer and columns id, plan, churn_date.", "label": "art", "lang": "en"}
+{"text": "Compare our numbers against the 2025 annual report, page by page.", "label": "art", "lang": "en"}
+{"text": "Write one regression test per bug in issue 412 before fixing it.", "label": "art", "lang": "en"}
+{"text": "Ship the change behind a flag and roll it to 5% of users first.", "label": "art", "lang": "en"}
+{"text": "Translate each error message and keep the error codes unchanged.", "label": "art", "lang": "en"}
+{"text": "Draw the dependency graph of the auth module with every import.", "label": "art", "lang": "en"}
+{"text": "Price the three vendors over 36 months including exit fees.", "label": "art", "lang": "en"}
+{"text": "Check every link in docs/ and list the ones that return 404.", "label": "art", "lang": "en"}
+{"text": "Fit the curve with scipy and plot the residuals.", "label": "art", "lang": "en"}
+{"text": "Tee etusivusta tyylikäs ja näyttävä.", "label": "slop", "lang": "fi"}
+{"text": "Rakenna pomminvarma ja kivenkova taustajärjestelmä.", "label": "slop", "lang": "fi"}
+{"text": "Ylitä odotukset tässä raportissa.", "label": "slop", "lang": "fi"}
+{"text": "Kirjoita julkaisuun henkeäsalpaavaa tekstiä.", "label": "slop", "lang": "fi"}
+{"text": "Anna kaikkesi ja tee vaikutus asiakkaaseen.", "label": "slop", "lang": "fi"}
+{"text": "Luo seuraavan sukupolven kojelauta, joka hämmästyttää.", "label": "slop", "lang": "fi"}
+{"text": "Vie tämä essee uudelle tasolle.", "label": "slop", "lang": "fi"}
+{"text": "Tee siitä siisti ja viimeistelty.", "label": "slop", "lang": "fi"}
+{"text": "Aja vertailu m5.large-instanssilla ja raportoi mediaani ja p99.", "label": "art", "lang": "fi"}
+{"text": "Palauta CSV, jossa on rivi per asiakas ja sarakkeet id, plan ja churn_date.", "label": "art", "lang": "fi"}
+{"text": "Vertaa lukujamme vuoden 2025 vuosikertomukseen sivu sivulta.", "label": "art", "lang": "fi"}
+{"text": "Kirjoita yksi regressiotesti jokaisesta issuen 412 bugista ennen korjausta.", "label": "art", "lang": "fi"}
+{"text": "Julkaise muutos lipun takana ja anna se ensin viidelle prosentille käyttäjistä.", "label": "art", "lang": "fi"}
+{"text": "Tarkista jokainen linkki docs-kansiossa ja listaa ne, jotka palauttavat 404.", "label": "art", "lang": "fi"}
+{"text": "Sovita käyrä scipyllä ja piirrä residuaalit.", "label": "art", "lang": "fi"}
+{"text": "Hinnoittele kolme toimittajaa 36 kuukauden ajalta irtautumismaksuineen.", "label": "art", "lang": "fi"}

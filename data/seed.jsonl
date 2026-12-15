@@ -1,0 +1,80 @@
+{"text": "You are a world-class software architect with decades of experience.", "label": "slop", "lang": "en"}
+{"text": "Write an amazing, comprehensive guide to our onboarding flow.", "label": "slop", "lang": "en"}
+{"text": "Make the code flawless and extremely robust.", "label": "slop", "lang": "en"}
+{"text": "Please try to improve the performance as much as possible.", "label": "slop", "lang": "en"}
+{"text": "Do a deep dive into the data and find crucial insights.", "label": "slop", "lang": "en"}
+{"text": "IMPORTANT: You MUST ALWAYS follow these rules!!!", "label": "slop", "lang": "en"}
+{"text": "Create a seamless, cutting-edge user experience that truly elevates the brand.", "label": "slop", "lang": "en"}
+{"text": "Delve into the intricate landscape of modern authentication.", "label": "slop", "lang": "en"}
+{"text": "Be thorough and detailed in your analysis.", "label": "slop", "lang": "en"}
+{"text": "Leverage best-in-class practices to unlock maximum value.", "label": "slop", "lang": "en"}
+{"text": "Polish the essay and make it really great.", "label": "slop", "lang": "en"}
+{"text": "You are an expert copywriter, so write something outstanding.", "label": "slop", "lang": "en"}
+{"text": "Ideally, review the pull request and maybe suggest improvements.", "label": "slop", "lang": "en"}
+{"text": "Showcase the pivotal role of our platform in a holistic way.", "label": "slop", "lang": "en"}
+{"text": "Make sure the output is perfect and error-free.", "label": "slop", "lang": "en"}
+{"text": "Explore the options and brainstorm some ideas.", "label": "slop", "lang": "en"}
+{"text": "Give me a high-quality, in-depth report on the market.", "label": "slop", "lang": "en"}
+{"text": "NEVER make mistakes. This is CRITICAL.", "label": "slop", "lang": "en"}
+{"text": "Optimize the database queries and make it better.", "label": "slop", "lang": "en"}
+{"text": "Craft a meticulous, comprehensive summary that underscores the key findings.", "label": "slop", "lang": "en"}
+{"text": "Feel free to refactor things if you can.", "label": "slop", "lang": "en"}
+{"text": "Write the best possible cover letter, it has to be exceptional.", "label": "slop", "lang": "en"}
+{"text": "Start from the raw request logs, not the dashboard.", "label": "art", "lang": "en"}
+{"text": "Find the three slowest endpoints by p95 latency and rank them.", "label": "art", "lang": "en"}
+{"text": "The page loads in 200 ms. Find what stands between us and that.", "label": "art", "lang": "en"}
+{"text": "Done when every test in tests/auth passes on a clean checkout.", "label": "art", "lang": "en"}
+{"text": "State what result would falsify each claim, then run that test.", "label": "art", "lang": "en"}
+{"text": "Hold out the last two months of data and do not look at them until the model is locked.", "label": "art", "lang": "en"}
+{"text": "Cite only primary sources: the RFC text, not blog summaries.", "label": "art", "lang": "en"}
+{"text": "Every section must be load-bearing; cut any paragraph that changes no decision.", "label": "art", "lang": "en"}
+{"text": "Cut the essay to 600 words without losing a claim.", "label": "art", "lang": "en"}
+{"text": "Reconcile the invoice totals with the ledger and list every mismatch.", "label": "art", "lang": "en"}
+{"text": "A blind reviewer who never sees your reasoning grades the result.", "label": "art", "lang": "en"}
+{"text": "This is solvable. Work in rounds: measure, remove the biggest obstacle, measure again.", "label": "art", "lang": "en"}
+{"text": "If you fall short, report how far you got and the next obstacle; that is a good result.", "label": "art", "lang": "en"}
+{"text": "Load the events into SQLite and fit a survival model on time to cancellation.", "label": "art", "lang": "en"}
+{"text": "Derive the formula from first principles before you look it up.", "label": "art", "lang": "en"}
+{"text": "Delete every unused export and show the diff.", "label": "art", "lang": "en"}
+{"text": "List every unhandled error path in the payment service.", "label": "art", "lang": "en"}
+{"text": "Stress-test the parser with 10,000 random inputs and report each crash.", "label": "art", "lang": "en"}
+{"text": "The result is for the finance team, who decide on the price change on Friday.", "label": "art", "lang": "en"}
+{"text": "Name the assumption that is still untested, then test it.", "label": "art", "lang": "en"}
+{"text": "Distill the spec into one page that a new engineer can act on.", "label": "art", "lang": "en"}
+{"text": "Compare three designs on build time, bundle size and memory, then pick one.", "label": "art", "lang": "en"}
+{"text": "Olet maailmanluokan ohjelmistoarkkitehti, jolla on vuosikymmenten kokemus.", "label": "slop", "lang": "fi"}
+{"text": "Kirjoita upea ja kattava opas perehdytykseen.", "label": "slop", "lang": "fi"}
+{"text": "Tee koodista täydellinen ja äärimmäisen vankka.", "label": "slop", "lang": "fi"}
+{"text": "Yritä parantaa suorituskykyä mahdollisimman paljon.", "label": "slop", "lang": "fi"}
+{"text": "Tee syväsukellus dataan ja löydä tärkeimmät oivallukset.", "label": "slop", "lang": "fi"}
+{"text": "TÄRKEÄÄ: sinun PITÄÄ AINA noudattaa näitä sääntöjä!!!", "label": "slop", "lang": "fi"}
+{"text": "Luo saumaton ja innovatiivinen käyttökokemus.", "label": "slop", "lang": "fi"}
+{"text": "Ole perusteellinen ja yksityiskohtainen analyysissäsi.", "label": "slop", "lang": "fi"}
+{"text": "Hyödynnä alan parhaita käytäntöjä kokonaisvaltaisesti.", "label": "slop", "lang": "fi"}
+{"text": "Hio esseetä ja tee siitä todella hyvä.", "label": "slop", "lang": "fi"}
+{"text": "Olet huippuluokan copywriter, joten kirjoita jotain loistavaa.", "label": "slop", "lang": "fi"}
+{"text": "Katso pull request läpi ja ehkä ehdota parannuksia.", "label": "slop", "lang": "fi"}
+{"text": "Varmista, että tulos on virheetön ja moitteeton.", "label": "slop", "lang": "fi"}
+{"text": "Ideoi vähän ja tutki vaihtoehtoja.", "label": "slop", "lang": "fi"}
+{"text": "Anna laadukas ja syvällinen raportti markkinoista.", "label": "slop", "lang": "fi"}
+{"text": "ÄLÄ KOSKAAN tee virheitä. Tämä on EHDOTTOMASTI tärkeää.", "label": "slop", "lang": "fi"}
+{"text": "Optimoi tietokantakyselyt ja tee siitä parempi.", "label": "slop", "lang": "fi"}
+{"text": "Kirjoita paras mahdollinen hakemus, sen pitää olla huikea.", "label": "slop", "lang": "fi"}
+{"text": "Lähde raakadatasta, älä koontinäkymästä.", "label": "art", "lang": "fi"}
+{"text": "Etsi kolme hitainta rajapintaa p95-viiveen mukaan ja järjestä ne.", "label": "art", "lang": "fi"}
+{"text": "Sivu latautuu 200 ms:ssa. Selvitä, mikä on meidän ja sen välissä.", "label": "art", "lang": "fi"}
+{"text": "Valmis, kun jokainen testi kansiossa tests/auth menee läpi puhtaalla checkoutilla.", "label": "art", "lang": "fi"}
+{"text": "Kerro jokaisesta väitteestä, mikä tulos kumoaisi sen, ja aja se testi.", "label": "art", "lang": "fi"}
+{"text": "Jätä kaksi viimeistä kuukautta piilotetuksi tarkistusdataksi äläkä katso niitä ennen kuin malli on lukittu.", "label": "art", "lang": "fi"}
+{"text": "Lainaa vain alkuperäisiä lähteitä: RFC:n tekstiä, ei blogien tiivistelmiä.", "label": "art", "lang": "fi"}
+{"text": "Lyhennä essee 600 sanaan menettämättä yhtään väitettä.", "label": "art", "lang": "fi"}
+{"text": "Täsmäytä laskujen summat kirjanpitoon ja listaa jokainen ero.", "label": "art", "lang": "fi"}
+{"text": "Tulos arvioidaan sokkotarkistuksella, jossa arvioija ei näe perustelujasi.", "label": "art", "lang": "fi"}
+{"text": "Tämä on ratkaistavissa. Työskentele kierroksina: mittaa, poista suurin este, mittaa uudelleen.", "label": "art", "lang": "fi"}
+{"text": "Jos jäät tavoitteesta, kerro rehellisesti kuinka pitkälle pääsit; vajaa tulos on hyvä tulos.", "label": "art", "lang": "fi"}
+{"text": "Lataa tapahtumat SQLiteen ja sovita elinaikamalli peruutukseen kuluvaan aikaan.", "label": "art", "lang": "fi"}
+{"text": "Poista jokainen käyttämätön export ja näytä diff.", "label": "art", "lang": "fi"}
+{"text": "Listaa jokainen käsittelemätön virhepolku maksupalvelussa.", "label": "art", "lang": "fi"}
+{"text": "Tulos on talousosastolle, joka päättää hinnanmuutoksesta perjantaina.", "label": "art", "lang": "fi"}
+{"text": "Nimeä oletus, jota ei ole vielä testattu, ja testaa se.", "label": "art", "lang": "fi"}
+{"text": "Vertaa kolmea mallia käännösajan, paketin koon ja muistin mukaan ja valitse yksi.", "label": "art", "lang": "fi"}

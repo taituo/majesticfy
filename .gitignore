@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+.majesticfy/
+learned.json
+data/mined-*.jsonl
+models/
+.venv/

@@ -1,0 +1,112 @@
+{
+  "lang": "en",
+  "source_note": "Categories follow 'The language of depth' analysis. Words marked measured=true rose sharply in 2024 PubMed abstracts (Kobak et al., arXiv 2406.07016). Other AI-register words come from common slop lists and are not measured.",
+  "measured": [
+    "delve",
+    "delves",
+    "delving",
+    "showcasing",
+    "underscores",
+    "crucial",
+    "intricacies",
+    "meticulous",
+    "meticulously",
+    "potential",
+    "findings"
+  ],
+  "categories": [
+    {
+      "id": "intensifier",
+      "weight": 3,
+      "name": "Bleached intensifier",
+      "why": "Emphasis with almost no information. Replace it with the number or named standard it stands for.",
+      "patterns": [
+        "\\b(supreme(?:ly)?|ultimate(?:ly)?|extremely|absolutely|incredibly|truly|highly|super|world[- ]class|best[- ]in[- ]class|top[- ]notch|state[- ]of[- ]the[- ]art|cutting[- ]edge|next[- ]level|amazing|awesome|outstanding|exceptional|very|really)\\b"
+      ]
+    },
+    {
+      "id": "ai_register",
+      "weight": 3,
+      "name": "AI-register word",
+      "why": "Words that now keep company with machine-written text. They pull the output toward that register.",
+      "patterns": [
+        "\\b(delv(?:e|es|ing)|meticulous(?:ly)?|intricate|intricac(?:y|ies)|showcas(?:e|es|ing)|underscor(?:e|es|ing)|crucial|pivotal|tapestry|testament|seamless(?:ly)?|robust|comprehensive(?:ly)?|elevat(?:e|es|ing)|leverag(?:e|es|ing)|harness(?:es|ing)?|realm|landscape|embark|unleash|unlock|foster|holistic|synerg(?:y|ies)|game[- ]changer)\\b"
+      ]
+    },
+    {
+      "id": "shout",
+      "weight": 4,
+      "name": "Shouting",
+      "why": "Capitals, MUST and !!! make recent models over-apply an instruction. Give the real reason the result matters instead.",
+      "case_sensitive": true,
+      "patterns": [
+        "\\b(?:CRITICAL|IMPORTANT|MUST|NEVER|ALWAYS|DO NOT|DON'T|ABSOLUTELY|REQUIRED|MANDATORY|WARNING|FLAWLESS|PERFECT|YOU)\\b",
+        "!{2,}"
+      ]
+    },
+    {
+      "id": "absence",
+      "weight": 3,
+      "name": "Absence word, no defect class",
+      "why": "Defines quality by what is missing, so the model plays safe. Name the defects to hunt.",
+      "patterns": [
+        "\\b(flawless(?:ly)?|perfect(?:ly)?|error[- ]free|bug[- ]free|spotless|impeccabl[ey]|immaculate(?:ly)?|no mistakes|zero mistakes)\\b"
+      ]
+    },
+    {
+      "id": "atelic",
+      "weight": 2,
+      "name": "No finish line",
+      "why": "This verb has no built-in end point. Bound it with a number, a count or a 'done when'.",
+      "bounded_ok": true,
+      "patterns": [
+        "\\b(improv(?:e|es|ing)|enhanc(?:e|es|ing)|polish|optimi[sz]e|explore|refine|clean up|tidy up|look into|work on|make (?:it )?better|research|analy[sz]e|review|investigate|brainstorm)\\b"
+      ]
+    },
+    {
+      "id": "hedge",
+      "weight": 2,
+      "name": "Wish, not a bar",
+      "why": "A request the model may negotiate down. State the target as settled.",
+      "patterns": [
+        "\\b(try to|if possible|as much as possible|ideally|maybe|perhaps|hopefully|kind of|sort of|a bit|somewhat|feel free to|if you can)\\b"
+      ]
+    },
+    {
+      "id": "persona",
+      "weight": 3,
+      "name": "Identity, not procedure",
+      "why": "A role changes the voice; an action changes the work. Name the expert's raw material, methods and instruments.",
+      "patterns": [
+        "\\byou are (?:an?|the) [^.\\n]{0,40}?(?:expert|specialist|guru|ninja|rockstar|master|genius|professional|engineer|developer|analyst|writer|consultant|scientist|designer|statistician)\\b"
+      ]
+    },
+    {
+      "id": "vague_depth",
+      "weight": 2,
+      "name": "Vague depth",
+      "why": "Asks for depth without saying how deep. Name the layer, the sources or the count.",
+      "bounded_ok": true,
+      "patterns": [
+        "\\b(deep[- ]dive|in[- ]depth|deep(?:ly)? analy[sz](?:e|is)|go deep|thorough(?:ly)?|detailed|high[- ]quality|top quality|best possible|insights)\\b"
+      ]
+    }
+  ],
+  "bound": [
+    "\\d",
+    "\\buntil\\b",
+    "\\bunder\\b",
+    "\\bevery\\b",
+    "\\ball (?:the )?\\w+",
+    "\\bdone when\\b",
+    "\\bfinished when\\b",
+    "\\bno more than\\b",
+    "\\bat most\\b",
+    "\\bat least\\b",
+    "⟨"
+  ],
+  "art": [
+    "\\b(load[- ]bearing|falsif\\w*|ground truth|primary sources?|first principles|reconcil\\w*|distill\\w*|held[- ]out|stress[- ]test\\w*|done when|finished when|parsimon\\w*|blind (?:reviewer|review|judge)|outside (?:judge|check)|raw (?:data|events|logs|material)|rawest|this is solvable|partial result|in rounds|measure(?:d|ment)?)\\b",
+    "\\b\\d+(?:\\.\\d+)?\\s?(?:ms|s|%|words|pages?|lines|items|kb|mb|rows)\\b"
+  ]
+}
