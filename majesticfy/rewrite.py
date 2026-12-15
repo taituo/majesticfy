@@ -91,7 +91,7 @@ class ClaudeCLI:
         cmd = ["claude", "-p", instructions]
         if self.model:
             cmd += ["--model", self.model]
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=300, stdin=subprocess.DEVNULL)
         if out.returncode:
             raise RuntimeError(f"claude -p failed (exit {out.returncode}): {(out.stderr or out.stdout).strip()[:300] or 'no output; is Claude Code signed in?'}")
         return parse_json(out.stdout)
